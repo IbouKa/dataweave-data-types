@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<types:mule xmlns:types="http://www.mulesoft.org/schema/mule/types">
+  <types:catalog>
+    <types:type name="Example data types" format="json">
+      <types:shape format="weave" example="examples/dataweave data types-15.json"><![CDATA[%dw 2.0
+
+type Example data types = {|
+  myString: String, 
+  myNumber: Number {"typeId": "int"}, 
+  myFloatingPointNumber: Number {"typeId": "double"}, 
+  myVeryBigNumber: Number {"typeId": "double"}, 
+  myDate: String, 
+  myTime: String, 
+  myDateTime: String, 
+  myBoolean: Boolean, 
+  myArray: Array<Number {"typeId": "int"}>, 
+  myMixedArray: Array<Number {"typeId": "int"} | String | {| hello: String |}>, 
+  myObjectKeyValuePair: {| innerKey: String |}, 
+  myNull: Null
+|} {"example": "{\\\"myString\\\":\\\"hello world\\\",\\\"myNumber\\\":123,\\\"myFloatingPointNumber\\\":123.456,\\\"myVeryBigNumber\\\":12341234134123412341234123,\\\"myDate\\\":\\\"2018-12-07\\\",\\\"myTime\\\":\\\"11:55:56\\\",\\\"myDateTime\\\":\\\"2018-10-01T23:57:59-03:00\\\",\\\"myBoolean\\\":true,\\\"myArray\\\":[1,2,3,5,8],\\\"myMixedArray\\\":[1,2,\\\"blah\\\",{\\\"hello\\\":\\\"there\\\"}],\\\"myObjectKeyValuePair\\\":{\\\"innerKey\\\":\\\"innerValue\\\"},\\\"myNull\\\":null}"}
+
+]]></types:shape>
+    </types:type>
+  </types:catalog>
+  <types:enrichment select="#hzeziy">
+    <types:processor-declaration>
+      <types:input-event>
+        <types:message>
+          <types:payload type="Example data types"/>
+        </types:message>
+      </types:input-event>
+    </types:processor-declaration>
+  </types:enrichment>
+</types:mule>

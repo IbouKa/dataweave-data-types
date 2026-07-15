@@ -1,0 +1,67 @@
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:file="http://www.mulesoft.org/schema/mule/file" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd  http://www.mulesoft.org/schema/mule/file http://www.mulesoft.org/schema/mule/file/current/mule-file.xsd  http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+	http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+    <http:listener-config name="Listener-config" basePath="api/v1">
+        <http:listener-connection port="8081" host="0.0.0.0"></http:listener-connection>
+    </http:listener-config>
+    <flow name="data-types">
+        <http:listener doc:id="shblqw" doc:name="Listener" path="/show-data-type" config-ref="Listener-config" allowedMethods="POST"></http:listener>
+        <ee:transform doc:name="Transform" doc:id="hzeziy" >
+            <ee:message >
+                <ee:set-payload doc:name="Set payload" doc:id="tdcabn" ><![CDATA[%dw 2.0
+output json
+---
+        {
+          "string" : {
+            "value" : payload.myString,
+            "type" : typeOf(payload.myString)
+            },
+            "number" : {
+            "value" : payload.myNumber,
+            "type" : typeOf(payload.myNumber)
+            },
+            "floatingPointNumber" : {
+            "value" : payload.myFloatingPointNumber,
+            "type" : typeOf(payload.myFloatingPointNumber)
+            },
+            "veryBigNumber" : {
+            "value" : payload.myVeryBigNumber,
+            "type" : typeOf(payload.myVeryBigNumber)
+            },
+            "date" : {
+            "value" : payload.myDate,
+            "type" : typeOf(payload.myDate as Date)
+            },
+            "time" : {
+            "value" : payload.myTime,
+            "type" : typeOf(payload.myTime as Time)
+            },
+            "dateTime" : {
+            "value" : payload.myDateTime,
+            "type" : typeOf(payload.myDateTime as DateTime)
+            },
+            "boolean" : {
+            "value" : payload.myBoolean,
+            "type" : typeOf(payload.myBoolean)
+            },
+            "array" : {
+            "value" : payload.myArray,
+            "type" : typeOf(payload.myArray)
+            },
+            "mixedArray" : {
+            "value" : payload.myMixedArray,
+            "type" : typeOf(payload.myMixedArray)
+            },
+            "objectKeyValuePair" : {
+            "value" : payload.myObjectKeyValuePair,
+            "type" : typeOf(payload.myObjectKeyValuePair)
+            },
+            "null" : {
+            "value" : payload.myNull,
+            "type" : typeOf(payload.myNull)
+            }
+        }]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+    </flow>
+</mule>

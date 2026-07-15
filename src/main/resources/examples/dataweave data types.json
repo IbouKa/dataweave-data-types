@@ -1,0 +1,14 @@
+{
+myString: "hello world",
+myNumber: 123,
+myFloatingPointNumber: 123.456,
+myVeryBigNumber: 12341234134123412341234123,
+myDate: "2018-12-07" as Date,
+myTime: "11:55:56" as Time,
+myDateTime: "2018-10-01T23:57:59-03:00" as DateTime,
+myBoolean: true,
+myArray: [ 1, 2, 3, 5, 8],
+myMixedArray: [ 1, 2, "blah", { hello: "there" } ],
+myObjectKeyValuePair: { innerKey: "innerValue" },
+myNull: null
+}
